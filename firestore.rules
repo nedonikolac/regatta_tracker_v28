@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Shared access for authenticated users, including Firebase anonymous users.
+    // This is a basic shared-fleet policy: all signed-in users can read/write
+    // these collections. Ownership/organizer roles are a separate hardening step.
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

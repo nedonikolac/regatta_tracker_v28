@@ -1,0 +1,20 @@
+REGATTA TRACKER V7.1 — POPRAVAK UČITAVANJA
+
+Ova verzija vraća sve HTML/CSS/JS stranice, kartu i klase iz provjerene V6.
+Glavna promjena: Firebase Authentication učitava se dinamički, a ne kao
+obavezni statički import. Tako privremeni problem s auth modulom ne blokira
+učitavanje klase, forme ili karte.
+
+Za zajedničku bazu:
+1. Firebase Authentication mora imati uključen Anonymous provider.
+2. Firebase Authentication > Settings > Authorized domains mora sadržavati
+   nedonikolac.github.io
+3. Firestore Rules treba objaviti sadržaj datoteke firestore.rules.
+4. GitHub Pages mora posluživati index.html iz korijena repozitorija.
+
+Napomena: pravilo request.auth != null dopušta svim prijavljenim korisnicima
+čitanje i pisanje svih dokumenata. To je zajednički radni model, ne konačna
+kontrola vlasništva/uloga za javni produkcijski sustav.
+
+Ako prijava ili Firestore nisu dostupni, aplikacija ostaje učitljiva, ali
+podaci spremljeni lokalno nisu vidljivi drugim uređajima.

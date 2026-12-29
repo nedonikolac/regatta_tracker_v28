@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<script>window.addEventListener("unhandledrejection",e=>console.error("Regatta Tracker:",e.reason));window.addEventListener("error",e=>console.error("Regatta Tracker:",e.error||e.message));</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2b">
+  <title>Regatta Tracker | Početna</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="icon" type="image/png" href="regatta_tracker_logo.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="theme-color" content="#071b2b"></head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">RT</span><span>REGATTA <b>TRACKER</b><small>SAILING MANAGEMENT SYSTEM</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Otvori izbornik">☰</button>
+    <nav id="mainNav">
+      <a class="active" href="index.html">Početna</a><a href="regate.html">Regate</a>
+      <a href="brodovi.html">Brodovi</a><a href="gps-karta.html">GPS praćenje</a><a href="rezultati.html">Rezultati</a><a href="replay.html">Replay</a>
+      <a href="administracija.html">Administracija</a>
+    <button class="btn btn-small btn-primary install-app-button" id="installAppButton" type="button">Instaliraj aplikaciju</button></nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">JEDRENJE • NATJECANJA • GPS</span>
+        <h1>Sve regate.<br><em>Jedan sustav.</em></h1>
+        <p>Organiziraj regate, zaprimi prijave brodova i prati flotu uživo na karti.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="nova-regata.html">＋ Unesi regatu</a><a class="btn btn-outline" href="gps-karta.html">Otvori GPS kartu</a></div>
+      </div>
+      <div class="hero-visual"><div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-center">⚓</div><span class="radar-label label-a">LIVE TRACKING</span><span class="radar-label label-b">RACE CONTROL</span></div>
+    </section>
+
+    <section class="section-head"><div><span class="eyebrow">PREGLED SUSTAVA</span><h2>Kontrolna ploča</h2></div><a class="text-link" href="regate.html">Sve regate →</a></section>
+    <div class="stats-grid">
+      <article class="stat-card"><span class="stat-icon">◉</span><span class="stat-label">Ukupno regata</span><strong id="statRaces">0</strong><small>U sustavu</small></article>
+      <article class="stat-card"><span class="stat-icon">♧</span><span class="stat-label">Prijavljeni brodovi</span><strong id="statBoats">0</strong><small>Ukupno prijava</small></article>
+      <article class="stat-card"><span class="stat-icon">⌖</span><span class="stat-label">Brodovi na GPS-u</span><strong id="statLive">0</strong><small>Aktivni odašiljači</small></article>
+    </div>
+
+    <section class="home-live-section">
+      <div class="section-head"><div><span class="eyebrow">PRAĆENJE UŽIVO</span><h2 id="homeLiveTitle">Karta aktivne regate</h2><p id="homeLiveSubtitle">Prikaz GPS lokacija brodova na aktivnoj regati.</p></div><a class="btn btn-small btn-outline-dark" id="homeLiveOpen" href="gps-karta.html">Otvori GPS praćenje →</a></div>
+      <div class="home-map-wrap" id="homeMapStage"><div id="homeLiveMap" class="map home-live-map"></div><section class="map-leaderboard home-live-board" aria-label="Rezultati uživo"><div class="leaderboard-head"><strong>🏁 REZULTATI</strong><span class="live-pill"><i></i> UŽIVO</span></div><div id="homeLeaderboardRows"><p class="muted">Čekam GPS pozicije brodova.</p></div></section><button id="homeMapFullscreen" class="btn btn-primary home-map-fullscreen" type="button" aria-label="Prikaz karte preko cijelog zaslona">⛶ CIJELI ZASLON</button></div>
+      <p id="homeMapMessage" class="muted home-map-message">Učitavanje aktivne regate...</p>
+    </section>
+
+    <section class="section-head"><div><span class="eyebrow">KALENDAR NATJECANJA</span><h2>Regate u sustavu</h2></div><a class="btn btn-small btn-dark" href="nova-regata.html">＋ Nova regata</a></section>
+    <div id="homeRaces" class="race-grid"></div>
+    <div class="empty-state" id="homeEmpty"><div class="empty-icon">⚓</div><h3>Još nema unesenih regata</h3><p>Dodaj prvu regatu kako bi se prikazala na početnoj stranici.</p><a class="btn btn-primary" href="nova-regata.html">Unesi prvu regatu</a></div>
+
+    <section class="cta-strip"><div><span class="eyebrow">ZA KORMILARE I POSADE</span><h2>Prijavi svoj brod na regatu.</h2><p>Unesi podatke o brodu i kormilaru u nekoliko koraka.</p></div><a class="btn btn-primary" href="prijava-broda.html">Prijava broda →</a></section>
+  </main>
+  <footer><span>© <span id="year"></span> Regatta Tracker</span><span>Built for sailors · Ploče, Croatia</span></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+<script type="module" src="js/gps-session.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script><script src="js/pwa-install.js"></script>
+</body>
+</html>

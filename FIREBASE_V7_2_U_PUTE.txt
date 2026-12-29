@@ -1,0 +1,19 @@
+REGATTA TRACKER V7.2 — MINIMALNI POPRAVAK FIREBASE SINKRONIZACIJE
+
+Ova verzija je napravljena direktno iz V7.1.
+Sve HTML, CSS i ostale JS datoteke ostale su identične V7.1.
+Promijenjena je samo js/data.js.
+
+Popravci:
+- Firebase greška više ne postavlja db=null i ne prebacuje cijelu aplikaciju na localStorage.
+- Čitanja zadržavaju lokalni fallback kako se postojeće stranice/klase ne bi rušile.
+- Pisanja u cloud moraju uspjeti; ako ne uspiju, vraća se jasna greška umjesto lažnog uspjeha.
+- GPS ne prikazuje lokalne stare pozicije kao da su cloud sinkronizacija.
+
+Firebase preduvjeti:
+1. Anonymous provider uključen.
+2. Authorized domain: nedonikolac.github.io.
+3. Firestore Rules objavljena s request.auth != null.
+4. GitHub Pages mora posluživati ove datoteke iz istog projekta.
+
+Pravila koja su sada objavljena omogućuju svim autentificiranim korisnicima čitanje i pisanje svih dokumenata. To nije konačna produkcijska kontrola pristupa.

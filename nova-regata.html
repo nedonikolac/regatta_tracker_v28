@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hr"><head>
+<script>window.addEventListener("unhandledrejection",e=>console.error("Regatta Tracker:",e.reason));window.addEventListener("error",e=>console.error("Regatta Tracker:",e.error||e.message));</script><link rel="icon" type="image/png" href="regatta_tracker_logo.png"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unos regate | Regatta Tracker</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="theme-color" content="#071b2b"></head>
+<body><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">RT</span><span>REGATTA <b>TRACKER</b><small>SAILING MANAGEMENT SYSTEM</small></span></a><button class="menu-toggle" id="menuToggle">☰</button><nav id="mainNav"><a href="index.html">Početna</a><a href="regate.html">Regate</a><a href="brodovi.html">Brodovi</a><a href="gps-karta.html">GPS praćenje</a><a href="rezultati.html">Rezultati</a><a href="replay.html">Replay</a><a href="administracija.html">Administracija</a><button class="btn btn-small btn-primary install-app-button" id="installAppButton" type="button">Instaliraj aplikaciju</button></nav></header>
+<main class="container narrow page-main"><div class="page-title"><div><span class="eyebrow">ORGANIZATOR</span><h1>Unos nove regate</h1><p>Unesi osnovne podatke, termin i navigacijsku rutu.</p></div></div>
+<form id="raceForm" class="form-card">
+  <div class="form-section"><h3>01 / Osnovni podaci</h3><div class="form-grid"><label class="field full">Ime regate *
+<input name="name" required placeholder="Npr. Luka Ploče Open"></label>
+    <label class="field">Organizacijski klub *<input name="club" required placeholder="Npr. JK Ploče Sailing"></label>
+    <label class="field">Vrsta / klasa regate<select name="className" id="raceClass"><option value="">Odaberi vrstu / klasu</option></select></label>
+    <div class="field class-manager full"><span>Dodaj novu klasu regate</span><div class="class-add-row"><input id="newRaceClass" type="text" placeholder="Naziv nove klase"><button class="btn btn-small btn-outline-dark" type="button" id="addRaceClass">＋ Dodaj klasu</button></div><small class="muted">Klase se dijele između prijave broda i unosa regate.</small></div>
+    <label class="field">Datum početka *<input type="date" name="date" required></label>
+    <label class="field">Vrijeme starta<input type="time" name="startTime"></label>
+    <label class="field">Obračun rezultata<select name="scoringMethod" id="scoringMethod"><option value="time">Stvarno vrijeme</option><option value="tot">ORC ToT / TCC (vrijeme × koeficijent)</option><option value="tod">ORC ToD (vrijeme − allowance × NM)</option><option value="custom">Ručno uneseni faktor (vrijeme × faktor)</option></select></label>
+    <label class="field" id="courseDistanceWrap" style="display:none">Duljina rute (NM)<input name="courseDistanceNm" type="number" min="0" step="0.01" placeholder="Npr. 100"></label>
+    <label class="field">Datum završetka<input type="date" name="endDate"></label>
+    <label class="field">Kontakt organizatora<input name="contact" placeholder="E-mail ili telefon"></label>
+    <label class="field full">Opis regate<textarea name="description" rows="3" placeholder="Kratke informacije za sudionike..."></textarea></label>
+  </div></div>
+  <div class="form-section"><h3>02 / Prijava postojećih brodova</h3>
+    <p class="muted">Odaberi brodove iz registra koji sudjeluju na ovoj regati. Isti brod možeš odabrati na više regata.</p>
+    <label class="field full">Brodovi za ovu regatu
+      <select id="raceBoats" name="boatIds" multiple size="6" style="min-height:145px"></select>
+    </label>
+    <p class="form-note">Za odabir više brodova drži Ctrl (Windows) ili Cmd (Mac) dok klikćeš.</p>
+  </div>
+  <div class="form-section"><h3>03 / Ruta regate</h3><p class="muted">Postavi dvije bove za start i dvije za cilj. Zelena linija označava start, crvena cilj. Automatsko mjerenje vremena radi kada su postavljene sve četiri bove i brod šalje GPS lokaciju.</p>
+    <div class="route-map-tools">
+      <div class="route-map-actions">
+        <button type="button" class="btn btn-small btn-outline-dark route-mode active" data-route-mode="start1">＋ Start bova 1</button>
+        <button type="button" class="btn btn-small btn-outline-dark route-mode" data-route-mode="start2">＋ Start bova 2</button>
+        <button type="button" class="btn btn-small btn-outline-dark route-mode" data-route-mode="finish1">＋ Cilj bova 1</button>
+        <button type="button" class="btn btn-small btn-outline-dark route-mode" data-route-mode="finish2">＋ Cilj bova 2</button>
+        <button type="button" class="btn btn-small btn-outline-dark" id="mapAddBuoy">＋ Dodaj međubovu</button>
+        <button type="button" class="btn btn-small btn-primary" id="mapMyLocation">◎ Moja lokacija</button>
+      </div>
+      <p class="form-note" id="routeMapHint">Odaberi što želiš postaviti, zatim klikni željeno mjesto na karti. Za bovu ćeš upisati njezino ime.</p>
+      <div id="routeMap" class="route-editor-map"></div>
+    </div>
+    <div class="form-grid">
+      <label class="field">Start – naziv lokacije *<input name="startName" required placeholder="Ploče"></label>
+      <label class="field">Start – bova 1 (koordinate)<input name="startBuoy1Coords" placeholder="Postavi klikom na kartu"></label>
+      <label class="field">Start – bova 2 (koordinate)<input name="startBuoy2Coords" placeholder="Postavi klikom na kartu"></label>
+      <label class="field">Cilj – naziv lokacije *<input name="finishName" required placeholder="Dubrovnik"></label>
+      <label class="field">Cilj – bova 1 (koordinate)<input name="finishBuoy1Coords" placeholder="Postavi klikom na kartu"></label>
+      <label class="field">Cilj – bova 2 (koordinate)<input name="finishBuoy2Coords" placeholder="Postavi klikom na kartu"></label>
+      <label class="field">Start – središnja koordinata (automatski)<input name="startCoords" placeholder="Automatski izračunata" readonly></label>
+      <label class="field">Cilj – središnja koordinata (automatski)<input name="finishCoords" placeholder="Automatski izračunata" readonly></label>
+    </div>
+    <div class="waypoints-head"><strong>Međutočke / bove</strong><button type="button" class="btn btn-small btn-outline-dark" id="addWaypoint">＋ Dodaj međutočku</button></div>
+    <div id="waypoints"></div>
+  </div>
+  <div class="form-actions"><a class="btn btn-outline-dark" href="regate.html">Odustani</a><button class="btn btn-primary" type="submit">Spremi regatu</button></div>
+  <p class="form-note">* Obavezna polja. Podaci se spremaju u lokalni preglednik dok ne povežeš Firebase.</p>
+</form><div id="formMessage" class="notice hidden"></div></main><footer><span>© <span id="year"></span> Regatta Tracker</span><span>Built for sailors · Ploče, Croatia</span></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'"></script><script type="module" src="js/nova-regata.js"></script><script type="module" src="js/gps-session.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script><script src="js/pwa-install.js"></script>
+</body></html>

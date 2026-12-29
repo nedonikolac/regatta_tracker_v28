@@ -1,0 +1,5 @@
+import {getRaces,getBoats} from "./data.js";import {raceCard,statusForRace} from "./ui.js";
+document.getElementById("menuToggle")?.addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));document.getElementById("year").textContent=new Date().getFullYear();
+const [races,boats]=await Promise.all([getRaces(),getBoats()]);const search=document.getElementById("raceSearch"),filter=document.getElementById("raceFilter"),wrap=document.getElementById("allRaces"),empty=document.getElementById("racesEmpty");
+function render(){const q=search.value.toLowerCase();const f=filter.value;const list=races.filter(r=>{const [s]=statusForRace(r);return (!q||[r.name,r.club,r.startName,r.finishName].join(" ").toLowerCase().includes(q))&&(f==="all"||(f==="upcoming"&&s==="Najavljena")||(f==="active"&&s==="Aktivna")||(f==="finished"&&s==="Završena"));});wrap.innerHTML=list.map(r=>raceCard(r,boats.filter(b=>(r.boatIds||[]).includes(b.id)||b.raceId===r.id).length)).join("");empty.classList.toggle("hidden",list.length>0);}
+search.addEventListener("input",render);filter.addEventListener("change",render);render();
